@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ayush Yadav | Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+h2{
+    color:#4a4a4a;
+    font-family:'Segoe UI',sans-serif;
+    border-bottom:2px solid #cdb4db;
+    padding-bottom:5px;
+}
+
+.section{
+    background-color:#fdf6f0;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+}
+
+button{
+    margin:5px;
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#cdb4db;
+}
+input, textarea{
+    padding:8px;
+    margin:5px 0;
+    width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<h1>Ayush Yadav</h1>
+<p class="designation">Aspiring Web Developer</p>
+</header>
+
+<div class="profile-container">
+
+<img src="images/profile.png" alt="Profile Photo" class="profile-img">
+
+<div class="profile-text">
+<p id="aboutText" style="font-size:18px; line-height:1.6; color:#333;">
+I am a passionate learner who aims to build impactful web applications.
+My goal is to continuously improve my technical skills and contribute
+to meaningful digital solutions.
+</p>
+
+<button onclick="changeText()">Change About Text</button>
+
+<textarea id="aboutInput" placeholder="Type new about text here..."></textarea>
+<button onclick="updateAbout()">Update About Section</button>
+
+</div>
+</div>
+
+<div class="section">
+<h2>Hobbies</h2>
+<ul>
+<li>Gym & Fitness</li>
+<li>Learning new technologies</li>
+<li>Reading self-improvement books</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Skills</h2>
+
+<input type="text" id="skillInput" placeholder="Enter a skill">
+
+<button onclick="addSkill()">Add Skill</button>
+<button onclick="removeSkill()">Remove Last Skill</button>
+
+<ul id="skillList"></ul>
+</div>
+
+<div class="section">
+<h2>Passion</h2>
+<p>
+I am deeply passionate about web development and problem solving.
+I enjoy transforming ideas into functional and visually appealing websites.
+</p>
+</div>
+
+<div class="section">
+<h2>Past Work</h2>
+<p>
+• Academic projects in HTML, CSS, Java & Data Structures<br>
+• Practice projects like portfolio pages and basic web layouts
+</p>
+</div>
+
+<div class="section">
+<h2>Background Color Changer</h2>
+
+<button onclick="changeColor('white')">White</button>
+<button onclick="changeColor('#f8edeb')">Pink</button>
+<button onclick="changeColor('#e0f7fa')">Blue</button>
+<button onclick="changeColor('#e8f5e9')">Green</button>
+
+</div>
+
+<footer class="footer">
+<p>Connect with me:</p>
+<a href="#">Instagram</a> |
+<a href="#">GitHub</a> |
+<a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+</footer>
+
+<script>
+
+// 1 Change paragraph text
+function changeText(){
+document.getElementById("aboutText").innerText="Text changed using JavaScript!";
+}
+
+// Update about from textarea
+function updateAbout(){
+let text=document.getElementById("aboutInput").value;
+if(text.trim()!==""){
+document.getElementById("aboutText").innerText=text;
+}
+}
+
+// 2 Add skill dynamically
+function addSkill(){
+let input=document.getElementById("skillInput");
+let value=input.value.trim();
+
+if(value==="") return;
+
+let li=document.createElement("li");
+li.textContent=value;
+
+document.getElementById("skillList").appendChild(li);
+input.value="";
+}
+
+// 3 Remove last skill
+function removeSkill(){
+let list=document.getElementById("skillList");
+if(list.lastChild){
+list.removeChild(list.lastChild);
+}
+}
+
+// 4 Background color changer
+function changeColor(color){
+document.body.style.backgroundColor=color;
+}
+
+</script>
+
+</body>
+</html>
